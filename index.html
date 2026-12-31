@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>For my Osito</title>
+<meta name="claude:search" content="A romantic New Year 2027 scrapbook website in English and Spanish. It has a countdown, interactive virtual gifts, a love letter, an editable bucket list and a locked surprise, in a vintage burgundy and cream style.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--w:#35060f;--b:#6e1426;--c:#f4e6c8;--g:#d5ad5b;--i:#3b1a14}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:radial-gradient(#ffffff0a 1px,transparent 1.5px) 0 0/7px 7px,linear-gradient(160deg,#4d0b18,var(--w) 40%,#22030a);color:var(--c);font:17px/1.65 'Playfair Display',Georgia,serif;text-align:center;overflow-x:hidden}
+h1,h2,.s{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.15}
+h1{font-size:clamp(3rem,14vw,5.5rem);color:var(--g)}
+h2{font-size:2.6rem;color:var(--g);margin-bottom:16px}
+.s{font-size:2rem}
+section{max-width:620px;margin:auto;padding:52px 18px}
+.card{position:relative;background:radial-gradient(#8a5a2b18 1px,transparent 1.5px) 0 0/5px 5px,var(--c);color:var(--i);padding:26px 20px;margin:26px 0;box-shadow:0 14px 28px #0007;outline:1px solid var(--g);outline-offset:-9px}
+.card:before,.card:after{content:"";position:absolute;left:0;right:0;height:9px;background:radial-gradient(circle at 9px 0,transparent 8px,var(--c) 9px) 0 0/18px 9px}
+.card:after{top:100%}.card:before{bottom:100%;transform:scaleY(-1)}
+.card h2{color:var(--b)}
+.card:nth-of-type(even){rotate:.8deg}.card:nth-of-type(odd){rotate:-.8deg}
+button,.btn{font:inherit;background:var(--b);color:var(--c);border:2px solid var(--g);border-radius:40px;padding:10px 20px;margin:6px;cursor:pointer;box-shadow:0 4px 0 #2007;text-decoration:none;display:inline-block;transition:transform .2s}
+button:active,.btn:active{transform:scale(.95)}button:focus-visible{outline:3px solid #fff}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:4px;overflow-x:auto;background:#2a040cee;border-bottom:1px solid var(--g);padding:6px;padding-top:calc(6px + env(safe-area-inset-top,0px));white-space:nowrap}
+nav a{color:var(--c);text-decoration:none;padding:5px 9px;font-size:.85rem}
+nav button{margin:0;flex:none;padding:3px 14px;font-size:.85rem}
+#intro{position:fixed;inset:0;z-index:10;background:radial-gradient(#7b172b,#24030a);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;overflow:auto;transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+#star{width:110px;height:110px;border:0;border-radius:0;background:linear-gradient(#ffe9a8,var(--g));color:var(--i);font-weight:800;clip-path:polygon(50% 0,63% 33%,98% 35%,71% 58%,80% 95%,50% 74%,20% 95%,29% 58%,2% 35%,37% 33%);animation:pulse 1.6s infinite alternate;flex:none}
+@keyframes pulse{to{scale:1.13;filter:brightness(1.2)}}
+.env{width:220px;height:140px;margin:22px auto;position:relative;background:var(--c);animation:float 3s infinite alternate ease-in-out;flex:none}
+.env:before{content:"";position:absolute;inset:0 0 45%;background:#dcc496;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:1s}
+.env:after{content:"❤";position:absolute;left:88px;top:55px;width:44px;line-height:44px;border-radius:50%;background:var(--b);color:var(--g)}
+.open .env:before{transform:rotateX(180deg)}
+@keyframes float{to{translate:0 -10px}}
+.p{position:fixed;pointer-events:none;z-index:20;animation:rise linear forwards;color:var(--g)}
+@keyframes rise{to{translate:0 -110vh;rotate:180deg;opacity:0}}
+.reveal{opacity:0;translate:0 24px;transition:.8s}.reveal.on{opacity:1;translate:0}
+.bubble{background:#fff8e9;border:1px solid var(--g);border-radius:20px 20px 20px 4px;padding:12px 16px;display:inline-block;margin:8px;animation:float 2s infinite alternate}
+.line{border-left:3px dotted var(--b);text-align:left;margin-left:8px}.line p{padding:0 0 18px 18px}
+.nums{display:flex;gap:8px;justify-content:center}
+.nums b{flex:1;max-width:100px;background:linear-gradient(#8d1d34 49%,#5a0d1d 51%);color:var(--c);border:2px solid var(--g);border-radius:14px;font-size:clamp(2rem,13vw,4rem);padding:8px 0}
+.nums small{display:block;font-size:.75rem}
+.duo{display:flex;justify-content:center;gap:12px}
+.pal{background:none;border:0;box-shadow:none;width:46%;padding:0;margin:0;color:inherit}
+.pal svg{width:100%}.act{animation:dance .9s}
+@keyframes dance{25%{rotate:-12deg;translate:0 -20px}60%{rotate:12deg}}
+.forever{font-size:clamp(3.2rem,17vw,6rem);color:var(--g);text-shadow:0 0 22px #d5ad5b88}
+.gift>.body{display:none;margin-top:16px}.gift.open>.body{display:block;animation:pop .7s}
+@keyframes pop{from{opacity:0;scale:.6;rotate:-6deg}}
+.disc{width:130px;height:130px;margin:auto;border-radius:50%;background:radial-gradient(var(--g) 17%,#111 18% 30%,#333 31%,#111 34%);animation:spin 4s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#bear{width:180px;filter:drop-shadow(8px 12px 6px #0006)}#arm{transform-origin:150px 135px;transition:.3s}.wave #arm{animation:wave .5s 5 alternate}
+@keyframes wave{to{transform:rotate(-55deg)}}
+.map{width:100%;background:#e3cd9d;border:3px double var(--b)}
+.route{stroke-dasharray:8 7;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-30}}
+#sky{position:relative;height:250px;background:#1c0b2b;border:2px solid var(--g)}
+#sky button{position:absolute;translate:-50% -50%;width:44px;height:44px;padding:0;margin:0;border:0;background:none;box-shadow:none;color:var(--g);font-size:1.7rem}
+#sky svg{position:absolute;inset:0;width:100%;height:100%}
+li{list-style:none;display:flex;gap:10px;align-items:center;text-align:left;padding:7px 0;border-bottom:1px dashed #6e142666}
+li input{width:22px;height:22px;accent-color:var(--b)}li label{flex:1}li input:checked+label{text-decoration:line-through;opacity:.6}
+li button{padding:0 9px;margin:0}
+input[type=text],input[type=password]{font:inherit;padding:10px;border:1px solid var(--b);background:#fff8e9;max-width:100%}
+input[type=range]{width:100%;accent-color:var(--b)}
+#letter{text-align:left;white-space:pre-line;min-height:3em}
+#secret{position:fixed;inset:0;z-index:15;background:#180208f5;overflow:auto;padding:40px 18px;display:none}
+#secret.on{display:block;animation:pop 1.4s}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:18}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<defs><radialGradient id="fur" cx=".35" cy=".3"><stop stop-color="#d9a066"/><stop offset="1" stop-color="#7a4522"/></radialGradient></defs>
+<symbol id="ted" viewBox="0 0 200 220"><g fill="url(#fur)"><circle cx="58" cy="42" r="24"/><circle cx="142" cy="42" r="24"/><ellipse cx="100" cy="160" rx="55" ry="52"/><ellipse cx="62" cy="198" rx="27" ry="21"/><ellipse cx="138" cy="198" rx="27" ry="21"/><ellipse cx="47" cy="150" rx="17" ry="33" transform="rotate(25 47 150)"/><circle cx="100" cy="80" r="55"/></g><ellipse cx="100" cy="100" rx="25" ry="20" fill="#f0d3a8"/><g fill="#2b120a"><circle cx="78" cy="76" r="6"/><circle cx="122" cy="76" r="6"/><ellipse cx="100" cy="92" rx="9" ry="6"/></g><path d="M88 106q12 10 24 0" fill="none" stroke="#2b120a" stroke-width="3"/><path d="M100 140l-22-11v22zM100 140l22-11v22z" fill="#6e1426"/></symbol>
+</svg>
+<canvas id="fx"></canvas>
+
+<div id="intro">
+<h1 data-es="¡Feliz Año Nuevo, mi amor!">Happy New Year, My Love!</h1>
+<p class="s" data-es="Para mi Osito, Eric.">To my Osito, Eric.</p>
+<div class="env"></div>
+<p data-es="Hice este pequeño mundo solo para ti. Para nuestra historia, nuestros mensajes y todo lo que quiero vivir contigo.">I made this little world just for you. For our story, our messages, and everything I want to live with you.</p>
+<button id="star" data-es="Entrar">Enter</button>
+<button class="lang">Español</button>
+</div>
+
+<nav><button class="lang">Español</button><a href="#story" data-es="Historia">Story</a><a href="#count">2027</a><a href="#us" data-es="Nosotros">Us</a><a href="#gifts" data-es="Regalos">Gifts</a><a href="#list" data-es="Lista">List</a><a href="#love" data-es="Carta">Letter</a><a href="#lock">🔒</a><a href="#music">♫</a></nav>
+
+<section id="story">
+<h2 data-es="Todo empezó con un mensaje...">It All Started With One Message...</h2>
+<div class="card reveal"><p data-es="💌 Nuevo mensaje de Eric">💌 New message from Eric</p><div class="bubble">● ● ● ❤️</div>
+<p data-es="Tú escribiste primero en Instagram. Mi primera impresión fue que eras lindo. Ese mensaje fue el comienzo de nuestra historia a distancia.">You messaged me first on Instagram. My first impression was that you were cute. That message became the beginning of our long-distance story.</p></div>
+<div class="card reveal"><p class="s" data-es="Un mensaje. Dos corazones. Una historia hermosa.">One message. Two hearts. One beautiful story.</p><p data-es="7 de julio de 2026">July 7, 2026</p></div>
+<h2 data-es="Nuestro 2026 en resumen">Our 2026 Wrapped</h2>
+<div class="card reveal"><p class="s"><b id="days"></b> <span data-es="días de nosotros">days of us</span></p>
+<div class="line">
+<p data-es="🌟 7 de julio: empieza nuestra historia">🌟 July 7: our story begins</p>
+<p data-es="🌍 Lejos en distancia, importantes el uno en el otro">🌍 Long distance, and so important to me</p>
+<p data-es="🦈🧸 Tú me dices Sharky, yo te digo Osito">🦈🧸 You call me Sharky, I call you Osito</p>
+<p data-es="💬 Nuestra forma favorita de estar juntos: textear">💬 Our favorite way to be together: texting</p>
+<p data-es="♾️ Nuestra frase: Together Forever (Juntos por siempre)">♾️ Our phrase: Together Forever</p>
+<p data-es="🎵 Nuestra canción: Perfect, de Ed Sheeran">🎵 Our song: Perfect by Ed Sheeran</p>
+</div>
+<button data-toggle="why" data-es="¿Por qué importa cada momento?">Why does every moment matter?</button>
+<p id="why" hidden data-es="Porque cada recuerdo contigo se siente especial. Incluso cuando discutimos, me doy cuenta de cuánto me importas.">Because every memory with you feels special. Even when we argue, I realize how much you matter to my heart.</p></div>
+</section>
+
+<section id="count">
+<h2 id="ct" data-es="Contando hasta 2027">Counting down to 2027</h2>
+<div class="nums"><b>2</b><b>0</b><b>2</b><b>7</b></div><br>
+<div class="nums" id="clock"></div>
+<p class="card" data-es="Que el año nuevo nos traiga más mensajes, más risas y más recuerdos. Quiero recibirlo contigo en mi corazón.">May the new year bring us more messages, more laughter and more memories. I want to welcome it with you in my heart.</p>
+<button id="boom" data-es="Probar fuegos artificiales 🎆">Try the fireworks 🎆</button>
+</section>
+
+<section id="us">
+<h2 data-es="Nuestro pequeño mundo">Our Little World</h2>
+<div class="duo">
+<button class="pal"><svg viewBox="0 0 200 220"><path d="M100 15q45 35 40 80h-70q0-50 30-80" fill="#4f7f96"/><ellipse cx="100" cy="135" rx="80" ry="70" fill="#6fa3ba"/><ellipse cx="100" cy="160" rx="55" ry="42" fill="#f7f1e3"/><g fill="#1d1012"><circle cx="70" cy="112" r="8"/><circle cx="130" cy="112" r="8"/></g><path d="M65 145q35 35 70 0z" fill="#6e1426"/><path d="M73 148l7 12 7-7 7 12 7-9 7 9 7-12 7 7 7-10z" fill="#fff"/><g fill="#e98b92"><circle cx="48" cy="135" r="9"/><circle cx="152" cy="135" r="9"/></g></svg>Sharky 🦈</button>
+<button class="pal"><svg viewBox="0 0 200 220"><use href="#ted"/></svg>Osito 🧸</button>
+</div>
+<p id="palmsg" data-es="Tócanos">Tap us</p>
+<p class="s forever">Together Forever</p>
+</section>
+
+<section id="gifts">
+<h2 data-es="Cuatro regalos para ti">Four gifts for you</h2>
+<div class="card gift"><button data-es="🎵 Música y amor">🎵 Music and love</button><div class="body"><div class="disc"></div><p class="s">Perfect · Ed Sheeran</p><p data-es="Esta es nuestra canción. Cuando la escuches, piensa en tu Sharky pensando en ti.">This is our song. When you hear it, think of your Sharky thinking of you.</p><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/perfect%20ed%20sheeran" data-es="Buscar en Spotify">Find it on Spotify</a></div></div>
+<div class="card gift"><button data-es="🧸 Un osito virtual">🧸 A virtual teddy</button><div class="body"><svg id="bear" viewBox="0 0 200 220"><use href="#ted"/><ellipse id="arm" cx="153" cy="150" rx="17" ry="33" transform="rotate(-25 153 150)" fill="url(#fur)"/></svg><br><button id="hug" data-es="Saluda, Osito">Wave, Osito</button><p data-es="Mi Osito: me encanta todo de ti. Aquí tienes un abrazo para guardar hasta que pueda dártelo en persona.">My Osito: I love everything about you. Here’s a hug to keep until I can give you one in person.</p></div></div>
+<div class="card gift"><button data-es="🌍 Nuestro futuro encuentro">🌍 Our future meeting</button><div class="body"><svg class="map" viewBox="0 0 300 180"><path d="M15 45q30-35 70-10t15 45q-35 5-35 40t-30 5q5-40-20-80M160 35q50-30 105 0t15 70q-35-5-45 35t-40 10q10-45-30-60t-5-55" fill="#b9975f"/><path class="route" d="M55 70Q105 0 150 100T245 65" fill="none" stroke="#6e1426" stroke-width="3"/><g font-size="24" text-anchor="middle"><text x="55" y="80">🦈</text><text x="245" y="75">🧸</text><text x="150" y="120">🏡</text><text x="150" y="145" font-size="18">❤️</text></g></svg><p data-es="Aún no tiene fecha, pero sí un sueño: que un día la distancia termine en un abrazo.">No date yet, only a dream: that one day the distance ends in a hug.</p></div></div>
+<div class="card gift"><button data-es="✨ No adivinarás este">✨ You’ll never guess this one</button><div class="body"><p data-es="Toca las estrellas, una por una.">Tap the stars, one by one.</p><div id="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="path" fill="none" stroke="#d5ad5b" stroke-width=".8"/></svg></div><p class="s" id="found" hidden data-es="Hasta las estrellas escriben Sharky + Osito">Even the stars spell Sharky + Osito</p></div></div>
+</section>
+
+<section id="list">
+<h2 data-es="Todo lo que aún nos falta hacer juntos">Everything We Still Have To Do Together</h2>
+<div class="card"><ul id="todo"></ul><input type="text" id="new" maxlength="90"><button id="add" data-es="Añadir">Add</button></div>
+</section>
+
+<section id="love">
+<h2 data-es="Una carta para ti">A letter for you</h2>
+<div id="mail"><div class="env"></div><button id="openl" data-es="Abrir la carta">Open the letter</button></div>
+<div class="card" id="paper" hidden><div id="letter" class="s" style="font-size:1.6rem"></div></div>
+</section>
+
+<section id="lock">
+<h2 data-es="Algo secreto">Something secret</h2>
+<p data-es="Pista: el día en que todo empezó (mes y día)">Hint: the day it all began (month, then day)</p>
+<input type="password" id="code" inputmode="numeric" maxlength="4" size="6"><button id="unlock" data-es="Desbloquear">Unlock</button><p id="err" aria-live="polite"></p>
+</section>
+
+<section id="music">
+<div class="card"><h2>Until I Found You</h2><p>Stephen Sanchez</p><div class="disc" id="vinyl" style="animation-play-state:paused"></div>
+<input type="range" id="seek" value="0" max="100" step=".1" aria-label="Progress"><p id="time">0:00 / 0:00</p>
+<button id="play">▶ / ❚❚</button><p>🔊<input type="range" id="vol" min="0" max="1" step=".05" aria-label="Volume"></p><p id="noaudio" hidden data-es="La canción no está disponible en esta versión.">The song isn’t available in this version.</p></div>
+<audio id="audio" src="song.mp3" preload="metadata"></audio>
+</section>
+
+<div id="secret">
+<div class="env"></div>
+<h1 data-es="Esta vez, escribo primero">This time, I message first</h1>
+<div class="card"><div class="bubble" data-es="Eric, tú enviaste el mensaje que empezó todo. Así que aquí está mi primer mensaje para nuestro 2027:">Eric, you sent the message that started everything. So here is my first message for our 2027:</div>
+<p class="s" data-es="Te elijo. A ti, mi Osito, con distancia y todo. Gracias por escribirme. Con amor, tu Sharky.">I choose you. You, my Osito, distance and all. Thank you for saying hello. Love, your Sharky.</p>
+<p data-es="Ahora te toca responder.">Now it’s your turn to reply.</p>
+<button id="reply">Together Forever ❤️</button><p id="sent" aria-live="polite"></p></div>
+<button id="close" data-es="Cerrar">Close</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let lang=get('lang','en');const T=(a,b)=>lang=='es'?b:a;
+
+const LETTER=[`My Osito,
+
+I love you so much. I love everything about you.
+
+I’m so grateful you messaged me first. One simple Instagram message turned into something that means so much to me. I thought you were cute, and then you became so special to me.
+
+Our relationship may be long distance, but I treasure it. Every text, every little moment with you matters. Even when we argue, I realize how important you are to my heart.
+
+I hope 2027 brings us more happiness, new experiences and beautiful memories. And I dream of the day we are finally together in person.
+
+Your Sharky
+
+Together Forever. ❤️`,`Mi Osito:
+
+Te amo muchísimo. Me encanta todo de ti.
+
+Agradezco tanto que me hayas escrito primero. Un simple mensaje de Instagram se convirtió en algo que significa mucho para mí. Me pareciste lindo, y después te volviste muy especial para mí.
+
+Aunque nuestra relación sea a distancia, la valoro muchísimo. Cada mensaje y cada pequeño momento contigo importan. Incluso cuando discutimos, me doy cuenta de lo importante que eres para mi corazón.
+
+Ojalá 2027 nos traiga más felicidad, nuevas experiencias y recuerdos hermosos. Y sueño con el día en que por fin estemos juntos en persona.
+
+Tu Sharky
+
+Juntos por siempre. ❤️`];
+let typer;
+function type(){clearInterval(typer);const t=Array.from(T(...LETTER));let i=0;typer=setInterval(()=>{$('#letter').textContent=t.slice(0,++i).join('');if(i>=t.length)clearInterval(typer)},28)}
+
+const IDEAS=[['Watch movies together','Ver películas juntos'],['Play games together','Jugar juntos'],['Have long conversations','Tener largas conversaciones'],['Share new experiences','Compartir experiencias nuevas'],['Explore new places','Explorar lugares nuevos'],['Finally meet in person','Por fin conocernos en persona'],['Create countless memories','Crear incontables recuerdos']];
+let list=get('list',IDEAS.map((_,i)=>({i,d:false})));
+function draw(){const u=$('#todo');u.innerHTML='';list.forEach((x,n)=>{const li=document.createElement('li'),c=document.createElement('input'),l=document.createElement('label'),r=document.createElement('button');c.type='checkbox';c.id='t'+n;c.checked=x.d;c.onchange=()=>{x.d=c.checked;set('list',list);if(x.d)burst()};l.htmlFor=c.id;l.textContent=x.i!=null?T(...IDEAS[x.i]):x.t;r.textContent='×';r.ariaLabel=T('Delete','Borrar');r.onclick=()=>{list.splice(n,1);set('list',list);draw()};li.append(c,l,r);u.append(li)})}
+function add(){const v=$('#new').value.trim();if(!v)return;list.push({t:v,d:false});set('list',list);$('#new').value='';draw()}
+$('#add').onclick=add;$('#new').onkeydown=e=>{if(e.key=='Enter')add()};
+
+function apply(){document.documentElement.lang=lang;$$('[data-es]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=T(e.dataset.en,e.dataset.es)});$$('.lang').forEach(b=>b.textContent=T('Español','English'));$('#new').placeholder=T('A new plan…','Un plan nuevo…');$('#code').ariaLabel=T('Secret code','Código secreto');draw();if(!$('#paper').hidden)type();$('#err').textContent=$('#sent').textContent='';tick()}
+$$('.lang').forEach(b=>b.onclick=()=>{lang=T('es','en');set('lang',lang);apply()});
+
+function particle(x,y){const p=document.createElement('span');p.className='p';p.textContent=['★','♥','✦','✧'][Math.random()*4|0];p.style.cssText=`left:${x??Math.random()*95}${x==null?'%':'px'};top:${y??innerHeight}px;font-size:${10+Math.random()*16}px;animation-duration:${x==null?7+Math.random()*6:2}s`;document.body.append(p);p.onanimationend=()=>p.remove()}
+setInterval(()=>{if(!document.hidden)particle()},700);
+const burst=()=>{for(let i=0;i<18;i++)particle(Math.random()*innerWidth,innerHeight*(.4+Math.random()*.5))};
+
+const cv=$('#fx'),cx=cv.getContext('2d');let sparks=[],running;
+function fireworks(){cv.width=innerWidth;cv.height=innerHeight;for(let k=0;k<6;k++)setTimeout(()=>{const x=Math.random()*cv.width,y=60+Math.random()*cv.height*.5,h=[42,350,20][k%3];for(let i=0;i<50;i++){const a=Math.random()*6.28,s=1+Math.random()*4;sparks.push({x,y,dx:Math.cos(a)*s,dy:Math.sin(a)*s,l:70,h})}if(!running)anim()},k*450)}
+function anim(){running=true;cx.clearRect(0,0,cv.width,cv.height);sparks=sparks.filter(p=>p.l-->0);for(const p of sparks){p.x+=p.dx;p.y+=p.dy;p.dy+=.04;cx.fillStyle=`hsla(${p.h},90%,68%,${p.l/70})`;cx.fillRect(p.x,p.y,3,3)}if(sparks.length)requestAnimationFrame(anim);else running=false}
+$('#boom').onclick=fireworks;
+
+const NY=new Date(2027,0,1),START=new Date(2026,6,7);let wasBefore=Date.now()<NY;
+function tick(){const ms=Math.max(0,NY-Date.now()),s=ms/1000|0;$('#clock').innerHTML=[[s/86400|0,T('days','días')],[s/3600%24|0,T('hours','horas')],[s/60%60|0,'min'],[s%60,T('sec','seg')]].map(([n,l])=>`<b style="font-size:1.8rem">${n}<small>${l}</small></b>`).join('');if(!ms){$('#ct').textContent=T('Happy 2027, my Osito!','¡Feliz 2027, mi Osito!');if(wasBefore){wasBefore=false;$('#count').scrollIntoView();fireworks()}}$('#days').textContent=Math.max(0,Math.floor((Date.now()-START)/864e5))}
+setInterval(tick,1000);
+
+$('#star').onclick=()=>{$('#intro').classList.add('open','gone');burst()};
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('on')));$$('.reveal').forEach(e=>io.observe(e));
+$('[data-toggle]').onclick=()=>$('#why').hidden=!$('#why').hidden;
+$$('.pal').forEach((b,i)=>b.onclick=()=>{b.classList.remove('act');void b.offsetWidth;b.classList.add('act');const m=$('#palmsg');m.dataset.en=i?'Osito sends you a bear hug 🧸':'Sharky gives you a tiny love bite 🦈';m.dataset.es=i?'Osito te manda un abrazo de oso 🧸':'Sharky te da una mordidita de amor 🦈';m.textContent=T(m.dataset.en,m.dataset.es);burst()});
+$$('.gift>button').forEach(b=>b.onclick=()=>{if(b.parentNode.classList.toggle('open'))burst()});
+const wave=()=>{const b=$('#bear');b.classList.remove('wave');b.getBoundingClientRect();b.classList.add('wave')};$('#hug').onclick=wave;
+
+const PTS=[[50,88],[18,55],[20,25],[37,18],[50,35],[63,18],[80,25],[82,55]];let next=0;
+PTS.forEach(([x,y],i)=>{const b=document.createElement('button');b.textContent='☆';b.ariaLabel='★ '+(i+1);b.style.cssText=`left:${x}%;top:${y}%`;b.onclick=()=>{if(i!=next){particle();return}b.textContent='★';next++;const p=PTS.slice(0,next);if(next==PTS.length){p.push(PTS[0]);$('#found').hidden=false;fireworks()}else $('#sky').children[next+1].style.scale=1.5;b.style.scale=1;$('#path').setAttribute('points',p.join(' '))};$('#sky').append(b)});
+$('#sky').children[1].style.scale=1.5;
+
+$('#openl').onclick=()=>{$('#mail').classList.add('open');$('#openl').hidden=true;setTimeout(()=>{$('#paper').hidden=false;type()},1100)};
+$('#unlock').onclick=()=>{if($('#code').value=='0707'){$('#err').textContent='';$('#code').value='';$('#secret').classList.add('on');setTimeout(()=>{$('#secret').classList.add('open');fireworks();burst()},1500)}else $('#err').textContent=T('Not quite. Think of our first day.','Casi. Piensa en nuestro primer día.')};
+$('#close').onclick=()=>$('#secret').classList.remove('on','open');
+$('#reply').onclick=async()=>{fireworks();burst();const text='Together Forever ❤️';try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('#sent').textContent=T('Copied. Paste it in our chat.','Copiado. Pégalo en nuestro chat.')}}catch(e){$('#sent').textContent=T('Send me “Together Forever” in our chat.','Envíame “Together Forever” en nuestro chat.')}};
+
+const au=$('#audio'),fmt=s=>isFinite(s)?(s/60|0)+':'+String(s%60|0).padStart(2,'0'):'0:00';
+const missing=()=>$('#noaudio').hidden=false;au.onerror=missing;if(au.error)missing();
+au.volume=get('vol',.6);$('#vol').value=au.volume;$('#vol').oninput=e=>{au.volume=e.target.value;set('vol',au.volume)};
+$('#play').onclick=()=>au.paused?au.play().catch(missing):au.pause();
+au.onplay=au.onpause=()=>$('#vinyl').style.animationPlayState=au.paused?'paused':'running';
+au.ontimeupdate=au.onloadedmetadata=()=>{$('#seek').value=au.currentTime/au.duration*100||0;$('#time').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)};
+$('#seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};
+apply();
+</script>
+</body>
+</html>
